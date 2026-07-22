@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "pr-review-analyzer"
+version = "1.0.0"
+description = "GitHub PR Review Analyzer — fetch, translate, classify, and report"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.28",
+    "deep-translator>=1.11",
+]
+
+[project.scripts]
+pr-review = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "github_api", "translator", "classifier", "report"]
