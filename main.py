@@ -23,17 +23,32 @@ Install it with:
     pip install {pkg}
     or
     py -3 -m pip install {pkg}
+    or
+    uv pip install {pkg}
+"""
+
+_SETUPTOOLS_MSG = """\
+Note: 'pip install -e .' requires setuptools>=64 and wheel.
+If you see a build-backend error, upgrade setuptools first:
+
+    pip install --upgrade setuptools wheel
+    py -3 -m pip install --upgrade setuptools wheel   (Windows)
+
+Then retry the editable install.
 """
 
 # Warn if the user may be running MSYS2/Cygwin Python instead of Windows Python.
 # On Windows, packages are typically installed for the Windows Python (py -3),
 # but 'python' in an MSYS2 shell often resolves to MSYS2's own Python.
+# MSYS2 Python also often has outdated setuptools, causing build-backend errors.
 if sys.platform == "win32" and "msys" in sys.executable.lower():
     print(
         "Warning: You appear to be running MSYS2 Python. "
         "Use 'py -3' instead for Windows Python:\n"
         f"    py -3 main.py ...\n"
-        f"  Current: {sys.executable}",
+        f"  Current: {sys.executable}\n"
+        "  MSYS2 Python also often has outdated setuptools — if you see\n"
+        "  build-backend errors during 'pip install -e .', switch to Windows Python.",
         file=sys.stderr,
     )
 

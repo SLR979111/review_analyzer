@@ -28,8 +28,10 @@ pr-review https://github.com/curl/curl/pull/22370
 ## 快速开始
 
 ```bash
-# 1. 安装依赖
-pip install -r requirements.txt
+# 1. 安装依赖（三选一）
+pip install -r requirements.txt              # 标准方式
+uv pip install -r requirements.txt           # 使用 uv（更快）
+uv add deep-translator && uv add requests    # uv 逐个安装
 
 # 2. 运行（默认中文报告）
 python main.py https://github.com/curl/curl/pull/22370
@@ -43,6 +45,8 @@ python main.py https://github.com/curl/curl/pull/22370
 ```bash
 # 在项目目录下执行，安装为系统级命令
 pip install -e .
+# 或使用 uv（推荐）
+uv pip install -e .
 
 # 之后可以在任意目录直接用：
 pr-review https://github.com/curl/curl/pull/22370
@@ -50,6 +54,11 @@ pr-review https://github.com/curl/curl/pull/22370 -e          # 英文报告
 pr-review https://github.com/curl/curl/pull/22370 --no-translate  # 跳过翻译
 pr-review https://github.com/curl/curl/pull/22370 --stats         # 仅输出统计摘要
 ```
+
+> **注意：** `pip install -e .` 需要 `setuptools>=64` 和 `wheel`。如果安装失败，先升级 setuptools：
+> ```bash
+> pip install --upgrade setuptools wheel
+> ```
 
 **Windows 用户：** 如果 `pr-review` 命令不可用，确认 Python Scripts 目录在 PATH 中：
 
@@ -186,33 +195,44 @@ Top reviewers (2+ comments):
 ### 环境要求
 
 - Python 3.10+
+- `setuptools>=64` + `wheel`（仅 `pip install -e .` 时需要）
 
 ### Windows
 
 ```powershell
 cd C:\Users\slr\review_analyzer
 
-# 安装依赖
+# 安装依赖（三选一）
 py -3 -m pip install -r requirements.txt
+uv pip install -r requirements.txt           # 使用 uv
+uv add deep-translator requests              # uv 逐个安装
 
 # （可选）安装为系统命令
 py -3 -m pip install -e .
+# 或
+uv pip install -e .
 ```
 
 > 多 Python 环境时用 `py -3` 指定版本，或使用完整路径。
+> 无法使用 pip 时，安装 [uv](https://docs.astral.sh/uv/) 后使用 `uv pip install` 代替。
 
 ### Linux / macOS
 
 ```bash
 cd /path/to/review_analyzer
 
+# 安装依赖（三选一）
 pip install -r requirements.txt
-# 或
 pip3 install -r requirements.txt
+uv pip install -r requirements.txt           # 使用 uv
 
 # （可选）安装为系统命令
 pip install -e .
+# 或
+uv pip install -e .
 ```
+
+> 无法使用 pip 时，安装 [uv](https://docs.astral.sh/uv/) 后使用 `uv pip install` 代替。
 
 ## 使用 Token
 
@@ -261,7 +281,8 @@ review_analyzer/
 | 问题                                                       | 解决                                                 |
 | -------------------------------------------------------- | -------------------------------------------------- |
 | `ModuleNotFoundError: No module named 'requests'`        | 使用了错误的 Python，用 `py -3` 或完整路径执行                    |
-| `ModuleNotFoundError: No module named 'deep-translator'` | 运行 `pip install deep-translator`                   |
+| `ModuleNotFoundError: No module named 'deep-translator'` | 运行 `pip install deep-translator` 或 `uv pip install deep-translator` |
+| `build-backend` 错误（`pip install -e .` 时）               | setuptools 版本过旧，运行 `pip install --upgrade setuptools wheel` |
 | `GitHub API rate limit exceeded`                         | 设置 `GITHUB_TOKEN` 或等待约 1 小时                        |
 | `PR not found (404)`                                     | 检查仓库是否私有（需 Token），或 PR 号是否正确                       |
 | 翻译失败 / 返回英文原文                                            | Google Translate 不可达，不影响报告生成                       |

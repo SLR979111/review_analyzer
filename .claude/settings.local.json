@@ -11,7 +11,8 @@
       "Bash(gh auth:*)",
       "Bash(cmd /c \"echo %GITHUB_TOKEN%\")",
       "Bash(cmd /c \"set | findstr /i token\")",
-      "Bash(cmd /c \"set | findstr /i GITHUB\")"
+      "Bash(cmd /c \"set | findstr /i GITHUB\")",
+      "Bash(git:*)"
     ]
   }
 }
