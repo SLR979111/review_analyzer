@@ -10,14 +10,14 @@ from enum import Enum
 
 
 class Category(Enum):
-    BUG = ("Bug", "🐛")
-    STYLE = ("Style", "🎨")
-    NAMING = ("Naming", "🏷️")
-    PERFORMANCE = ("Performance", "⚡")
-    DESIGN = ("Design", "🏗️")
-    TESTING = ("Testing", "🧪")
-    DOCUMENTATION = ("Documentation", "📝")
-    OTHER = ("Other", "💬")
+    BUG = ('Bug', '🐛')
+    STYLE = ('Style', '🎨')
+    NAMING = ('Naming', '🏷️')
+    PERFORMANCE = ('Performance', '⚡')
+    DESIGN = ('Design', '🏗️')
+    TESTING = ('Testing', '🧪')
+    DOCUMENTATION = ('Documentation', '📝')
+    OTHER = ('Other', '💬')
 
     @property
     def label(self) -> str:
@@ -34,39 +34,56 @@ class Category(Enum):
 # Order = priority (Bug checked first, Naming last).
 
 KEYWORDS: dict[str, list[str]] = {
-    "Bug": [
-        "bug", "crash", "null", "overflow",
-        "wrong", "incorrect", "missing",
-        "should", "must", "need",
+    'Bug': [
+        'bug',
+        'crash',
+        'null',
+        'overflow',
+        'wrong',
+        'incorrect',
+        'missing',
+        'should',
+        'must',
+        'need',
     ],
-
-    "Style": [
-        "nit", "indent", "space",
-        "format", "whitespace",
+    'Style': [
+        'nit',
+        'indent',
+        'space',
+        'format',
+        'whitespace',
     ],
-
-    "Performance": [
-        "cache", "slow", "performance",
-        "alloc", "memory",
+    'Performance': [
+        'cache',
+        'slow',
+        'performance',
+        'alloc',
+        'memory',
     ],
-
-    "Testing": [
-        "test", "unit", "coverage",
-        "verify",
+    'Testing': [
+        'test',
+        'unit',
+        'coverage',
+        'verify',
     ],
-
-    "Design": [
-        "refactor", "interface",
-        "api", "architecture",
+    'Design': [
+        'refactor',
+        'interface',
+        'api',
+        'architecture',
     ],
-
-    "Naming": [
-        "rename", "naming", "name",
+    'Naming': [
+        'rename',
+        'naming',
+        'name',
     ],
-
-    "Documentation": [
-        "doc", "document", "readme",
-        "comment", "manual", "help text",
+    'Documentation': [
+        'doc',
+        'document',
+        'readme',
+        'comment',
+        'manual',
+        'help text',
     ],
 }
 

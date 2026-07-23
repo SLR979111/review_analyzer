@@ -1,0 +1,42 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: py -3 -m ruff format
+        language: system
+        types: [python]
+
+      - id: ruff-check
+        name: ruff check
+        entry: py -3 -m ruff check --fix
+        language: system
+        types: [python]
+
+      - id: check-merge-conflict
+        name: Check for merge conflict markers
+        entry: bash -c '! grep -rn "^<<<<<<< \|^=======\|^>>>>>>> " -- "*.py" "*.md" "*.yaml" "*.yml" "*.json"'
+        language: system
+        types: [text]
+        pass_filenames: false
+
+      - id: debug-statements
+        name: Check for debug statements
+        entry: bash -c '! grep -rn "\bbreakpoint()\b\|\bimport pdb\b" -- "*.py"'
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: update-docs
+        name: Check docs are up-to-date (README, CLAUDE, CHANGELOG, DEVLOG)
+        entry: py -3 update_docs.py --check
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: unit-tests
+        name: Run unit tests with coverage
+        entry: py -3 run_tests.py --coverage
+        language: system
+        types: [python]
+        pass_filenames: false

@@ -12,7 +12,10 @@
       "Bash(cmd /c \"echo %GITHUB_TOKEN%\")",
       "Bash(cmd /c \"set | findstr /i token\")",
       "Bash(cmd /c \"set | findstr /i GITHUB\")",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(pre-commit install:*)",
+      "Bash(pre-commit run:*)"
     ]
   }
 }

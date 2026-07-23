@@ -1,9 +1,6 @@
 [build-system]
-requires = [
-    "setuptools>=64",
-    "wheel",
-]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "pr-review-analyzer"
@@ -19,11 +16,68 @@ dependencies = [
 [project.scripts]
 pr-review = "main:main"
 
-[tool.setuptools]
-py-modules = [
-    "main",
-    "github_api",
-    "translator",
-    "classifier",
-    "report",
+[project.optional-dependencies]
+dev = [
+    "coverage>=7",
+    "ruff>=0.4",
+    "pre-commit>=3",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+only-include = [
+    "main.py",
+    "github_api.py",
+    "translator.py",
+    "classifier.py",
+    "report.py",
+]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    ".coverage",
+    ".gitignore",
+    ".pre-commit-config.yaml",
+    "dist",
+    "output",
+    "requirements.txt",
+]
+
+[tool.hatch.envs.default]
+dependencies = [
+    "requests>=2.28",
+    "deep-translator>=1.11",
+    "coverage>=7",
+    "ruff>=0.4",
+    "pre-commit>=3",
+]
+
+[tool.hatch.envs.default.scripts]
+test = "py -3 -m unittest test_all -v"
+test-cov = "py -3 run_tests.py --coverage"
+lint = "py -3 -m ruff check"
+fmt = "py -3 -m ruff format"
+fix = "py -3 -m ruff check --fix && py -3 -m ruff format"
+all = ["fix", "test-cov"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "W"]
+ignore = ["PLC0415", "E402"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["test_all.py", "run_tests.py", "update_docs.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "output/coverage_html"

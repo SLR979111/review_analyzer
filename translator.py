@@ -20,7 +20,7 @@ def clear_cache() -> None:
 def _get_translator() -> GoogleTranslator:
     global _translator
     if _translator is None:
-        _translator = GoogleTranslator(source="en", target="zh-CN")
+        _translator = GoogleTranslator(source='en', target='zh-CN')
     return _translator
 
 

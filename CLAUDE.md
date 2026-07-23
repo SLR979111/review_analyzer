@@ -78,8 +78,14 @@ main.py          ── CLI 入口，流程编排
 python main.py <PR_URL>
 py -3 main.py <PR_URL>                    # Windows 多版本
 
-# 安装为系统命令
+# 安装为系统命令（pip / uv 开发模式）
 pip install -e .
+uv pip install -e .
+
+# 安装为系统命令（pipx 隔离环境，推荐）
+pipx install .
+pipx install git+https://github.com/slr/review_analyzer.git
+
 pr-review <PR_URL>
 pr-review <PR_URL> -e                     # 英文报告
 pr-review <PR_URL> --no-translate         # 跳过翻译
@@ -99,10 +105,13 @@ pr-review <PR_URL> --token ghp_xxxxx
 
 ## 依赖
 
+<!-- AUTO-GEN: dependencies START -->
 | 包 | 用途 | 版本要求 |
 |---|------|---------|
 | `requests` | HTTP 请求 GitHub API | >=2.28 |
 | `deep-translator` | Google Translate 英→中 | >=1.11 |
+| Python | 运行时 | >=3.10 |
+<!-- AUTO-GEN: dependencies END -->
 
 无其他依赖。不使用 rich/tqdm/click 等，保持轻量。
 
@@ -114,7 +123,11 @@ py -3 run_tests.py                         # 同上，脚本封装
 py -3 run_tests.py --watch                 # 监控文件变化，自动重跑
 ```
 
-测试覆盖模块：`github_api`(10) / `translator`(2) / `classifier`(19) / `report`(17) / `main`(13) / 新增 `--stats`(2) / 默认语言(4) / 语言标签(2) / Issue 评论(2) / Inline 评论(2)
+<!-- AUTO-GEN: test-counts START -->
+测试覆盖模块：`github_api`(14) / `translator`(15) / `classifier`(18) / `report`(11) / `main`(12) / `edge cases`(6) / `main (CLI lang)`(4) / `main (stats)`(2) / `other`(40) / `report (lang label)`(2)
+
+> 总计: **124** 个测试
+<!-- AUTO-GEN: test-counts END -->
 
 > **重要规则：每次修改 `.py` 文件后，必须立即运行 `py -3 -m unittest test_all -v` 确保全部测试通过。**
 
@@ -138,6 +151,31 @@ py -3 run_tests.py --watch                 # 监控文件变化，自动重跑
 - `report.py` 的 `Category` 枚举顺序影响报告中的表格和目录顺序
 - Windows 用户用 `py -3` 不是 `python3`
 - 添加分类关键词时，短关键词（2-3 字符）要注意 `\b` 词边界匹配可能导致无法匹配复合词中间的情况
+
+### 修改分类/CLI/结构后更新文档
+
+`update_docs.py` 从源码提取最新数据同步到 README.md 和 CLAUDE.md 的 auto-gen 段落。修改以下内容后需运行：
+
+- 修改 `classifier.py` 的分类/关键词 → 更新分类表
+- 修改 `main.py` 的 CLI 参数 → 更新命令行参数表
+- 修改 `main.py` 的高质量检测变量 → 更新 HQ 检测规则
+- 新增/删除模块文件 → 更新项目结构树
+- 新增/删除测试 → 更新测试统计
+- 修改 `pyproject.toml` 依赖 → 更新依赖表
+
+```bash
+py -3 update_docs.py           # 自动更新 README.md + CLAUDE.md
+py -3 update_docs.py --check   # 仅检查是否过时（pre-commit 使用）
+```
+
+Pre-commit 钩子会在提交时运行 `--check` 检查，如果文档过时会阻止提交。
+
+### 更新日志和开发日志
+
+- `CHANGELOG.md` — 面向用户的版本更新日志（遵循 Keep a Changelog）
+- `DEVLOG.md` — 面向开发者的技术决策记录（面向贡献者和 AI 助手）
+
+两个文件均为手动维护，不在 auto-gen 范围内。每次发版或重大技术变更时需同步更新。
 
 ## 真实 PR 测试结果
 

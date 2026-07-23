@@ -15,6 +15,10 @@ translation_cache.json
 # Environment / secrets
 .env
 
+# Hatch
+dist/
+*.egg-info/
+
 # IDE
 .vscode/
 .idea/
